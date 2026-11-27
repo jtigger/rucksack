@@ -79,7 +79,6 @@ augroup trailingspaces
   autocmd BufWinLeave * call clearmatches()
 augroup END
 
-set number          " show line numbers
 set incsearch       " show searching incrementally (as you type)
 set hlsearch        " highlight all search matches
                     " <esc> clears search highlights
@@ -97,3 +96,14 @@ set expandtab      " convert tabs to spaces
 set cindent        " use the most 'clever' OOTB autoindenting strategy {autoindent, smartindent, cindent, indentexpr}
 
 set directory=/tmp/ " put swap files in /tmp -- they are ephemeral; don't liter the workspace.
+
+"==- Navigation
+
+" default to absolute line numbering;
+" buffer with focus toggles to relative line numbering
+augroup numbertoggle
+  autocmd!
+  set number          " show line numbers
+  autocmd BufEnter,FocusGained,InsertLeave,WinEnter * if &nu && mode() != "i" | set rnu   | endif
+  autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu                  | set nornu | endif
+augroup END
