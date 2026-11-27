@@ -69,7 +69,15 @@ colorscheme solarized8_high
 
 " invisible chars
 set listchars=tab:→\ ,space:·,nbsp:␣,trail:•,eol:¶,precedes:«,extends:»
-highlight SpecialKey ctermfg=14 ctermbg=15 guifg=LightCyan
+" note- solarized8 sets highlight group `SpecialKey` automatically.
+
+" highlight trailing whitespace
+highlight TrailingWhitespace ctermbg=red guibg=red
+augroup trailingspaces
+  autocmd!
+  autocmd BufWinEnter * match TrailingWhitespace /\s\+$/
+  autocmd BufWinLeave * call clearmatches()
+augroup END
 
 set number          " show line numbers
 set incsearch       " show searching incrementally (as you type)
