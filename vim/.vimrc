@@ -27,14 +27,15 @@ Plug 'tpope/vim-fugitive'                " Git client
 Plug 'elixir-editors/vim-elixir'         " vim config for Elixir
 Plug 'hashivim/vim-terraform'            " without this, terraform editing is milquetoast
 
-"Plug 'altercation/vim-colors-solarized'  " my favorite color scheme
+Plug 'lifepillar/vim-solarized8'         " latest Solarized scheme (works also with Ghostty)
 
 call plug#end()
 
-if empty($DARK_MODE)
-  let g:background="light"
+" on macOS, query the System Appearance setting for dark or light mode
+if has('mac') && system('defaults read -g AppleInterfaceStyle 2>/dev/null') =~? 'dark'
+  let g:background = "dark"
 else
-  let g:background="dark"
+  let g:background = "light"
 endif
 
 "=========================================================================
@@ -67,7 +68,7 @@ set modelines=5    " restore default lines searched for '# vim ...'  (cleared by
 "==- Appearance
 syntax enable
 let &background=g:background  " equiv to `set background=(setting of g:background)`
-" colorscheme solarized  -- TODO: may not be necessary on Ghostty
+colorscheme solarized8_high
 
 " invisible chars
 set listchars=tab:→\ ,space:·,nbsp:␣,trail:•,eol:¶,precedes:«,extends:»

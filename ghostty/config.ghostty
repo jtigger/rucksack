@@ -8,7 +8,6 @@ mouse-reporting = true
 
 shell-integration-features = no-cursor
 
-# theme = iTerm2 Solarized Light
-theme = iTerm2 Solarized Dark
+theme = light:iTerm2 Solarized Light,dark:iTerm2 Solarized Dark
 
 undo-timeout = 5m
