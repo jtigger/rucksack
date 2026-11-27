@@ -54,9 +54,6 @@ let g:airline#extensions#ale#warning_symbol = '⚠️:'
 
 let g:airline#extensions#branch#enabled = 1
 
-"==- vim-colors-solarized
-let g:solarized_italic = 1
-
 "=========================================================================
 " vim Config
 "    (keep after plugin config so plugins can modify features)
