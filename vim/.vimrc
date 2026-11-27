@@ -78,7 +78,9 @@ set number          " show line numbers
 set incsearch       " show searching incrementally (as you type)
 set hlsearch        " highlight all search matches
                     " <esc> clears search highlights
-nmap <esc> :noh<cr>
+nmap <esc> :nohlsearch<cr>
+nmap <Esc>[27u :nohlsearch<cr>
+
 set scrolloff=5     " keep cursor away from edge while scrolling
 
 "==- Indentation
