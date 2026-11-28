@@ -29,6 +29,8 @@ Plug 'hashivim/vim-terraform'            " without this, terraform editing is mi
 
 Plug 'lifepillar/vim-solarized8'         " latest Solarized scheme (works also with Ghostty)
 
+set runtimepath+=~/rucksack/vim          " rucksack's own runtime files (syntax/, ftdetect/)
+
 call plug#end()
 
 " on macOS, query the System Appearance setting for dark or light mode
