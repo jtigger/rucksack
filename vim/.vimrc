@@ -50,11 +50,50 @@ source ~/rucksack/fzf/.vimrc
 let g:airline_theme="solarized"
 let g:airline_solarized_bg=g:background
 
+" default extension
+
+" sections:
+"  During init:
+"    a - mode indicator (e.g. 'NORMAL', 'INSERT', 'PASTE', 'SPELL', ...)
+"    b - git branch, changes (from vim-gitgutter)
+"    c - filename
+"    error - ALE errors
+"    ...
+"    warning - ALE warnings
+"    x - filetype
+"    y - file encodings and endings
+"    z - position in file
+"  After init:
+"    branch - (set by vim-gitgutter) git branch info
+"    hunks - git change stats
+let g:airline#extensions#default#layout = [['z', 'c', 'x', 'b'], ['error', 'warning']]
+let g:airline_section_z = '%l:%v'   " current line:column
+let g:airline_section_x = '«%{&filetype}»'
+
+" PatchAirlinePalette() ensures that section z (file position)'s bg color
+" matches the line number's gutter bg color for 'normal' and 'commandline'
+" modes (retains indicating which mode we're in through this section's color).
+let g:airline_theme_patch_func = 'PatchAirlinePalette'
+function! PatchAirlinePalette(palette) abort
+  let gutter = airline#themes#get_highlight('LineNr')   " [guifg, guibg, ctermfg, ctermbg, ...]
+  for [name, colors] in items(a:palette)
+    if index(['normal', 'commandline'], name) >= 0 && has_key(colors, 'airline_z')
+      let colors.airline_z[1] = gutter[1]   " guibg
+      let colors.airline_z[3] = gutter[3]   " ctermbg
+    endif
+  endfor
+endfunction
+
+" ALE extension
 let g:airline#extensions#ale#enabled = 1
 let g:airline#extensions#ale#error_symbol = '💣:'
 let g:airline#extensions#ale#warning_symbol = '⚠️:'
 
+" git Branch extension
 let g:airline#extensions#branch#enabled = 1
+
+let g:airline#parts#ffenc#skip_expected_string = 'utf-8[unix]'
+
 
 "=========================================================================
 " vim Config
@@ -63,6 +102,7 @@ let g:airline#extensions#branch#enabled = 1
 "==- baseline
 set nocompatible   " compatible disables a bunch of vim features; ensure it is off.
 set modelines=5    " restore default lines searched for '# vim ...'  (cleared by a plugin?)
+set noshowmode     " we show mode in other ways/settings; this becomes redundant
 
 "==- Appearance
 syntax enable
