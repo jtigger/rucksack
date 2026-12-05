@@ -2,10 +2,16 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>mod_cmd</key>
+	<key>copy_cleanup_seconds</key>
+	<integer>90</integer>
+	<key>mod_alt</key>
+	<string>copy_otp</string>
+	<key>mod_ctrl</key>
 	<string>open_and_fill</string>
 	<key>mod_none</key>
-	<string>view_in_1password</string>
+	<string>copy_password</string>
+	<key>mod_shift</key>
+	<string>copy_username</string>
 	<key>multiple_entries</key>
 	<false/>
 </dict>
